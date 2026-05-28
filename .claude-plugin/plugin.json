@@ -1,0 +1,12 @@
+{
+  "name": "claude-code-pmillz-statusline",
+  "version": "0.1.0",
+  "description": "A fast, informative 3-line Claude Code status line: cwd + git branch + model with live effort/fast-mode badge, a context-usage bar, rules/hooks counts, rate-limit reset countdowns with usage %, lines changed this session, and token I/O.",
+  "author": {
+    "name": "mr-pmillz"
+  },
+  "homepage": "https://github.com/mr-pmillz/claude-code-pmillz-statusline",
+  "repository": "https://github.com/mr-pmillz/claude-code-pmillz-statusline",
+  "license": "MIT",
+  "keywords": ["statusline", "status-line", "hooks", "claude-code", "ui", "nerd-font"]
+}

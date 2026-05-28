@@ -1,0 +1,17 @@
+{
+  "name": "claude-code-pmillz-statusline",
+  "owner": {
+    "name": "mr-pmillz"
+  },
+  "metadata": {
+    "description": "A fast, informative status line for Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "claude-code-pmillz-statusline",
+      "source": "./",
+      "description": "Fast 3-line status line: model + effort/fast-mode badge, context bar, rate-limit reset countdowns with usage %, lines changed, and token I/O."
+    }
+  ]
+}

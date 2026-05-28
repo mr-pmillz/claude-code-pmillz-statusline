@@ -1,0 +1,16 @@
+{
+  "description": "Point the user's main statusLine at this plugin's statusline.sh on session start (idempotent, non-destructive).",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/setup-statusline.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
