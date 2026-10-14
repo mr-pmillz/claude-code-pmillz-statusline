@@ -5,7 +5,7 @@ A fast, information-dense **3-line status line** for Claude Code.
 ```text
 ~/projects/api  main  Opus 4.8  󰓅 high 󱐋 ▰▰▰▱▱▱▱▱▱▱ 34%
 󰈙 199 · 󱜙 34 · 󰥔 5h 4h24m 12%  7d 5d12h 4% · ± +120 -30
-󰊖 199.0k↑ 12.4k↓ │ 󱂬 a1b2c3d4
+󰊖 199.0k↑ 12.4k↓ │ 󱂬 a1b2c3d4 api-3f
 ```
 
 It reads the JSON that Claude Code feeds every status-line refresh and renders three compact lines. The warm path is pure bash (~20–30 ms); slow lookups (rule/hook counts, git branch) are cached for 30 s.
@@ -26,7 +26,7 @@ It reads the JSON that Claude Code feeds every status-line refresh and renders t
 
 **Line 3 — tokens & session**
 - `󰊖` total input↑ / output↓ tokens (k/M formatted)
-- `󱂬` session id
+- `󱂬` session id, followed by the session's name (the name other sessions use to message it; change it with `/rename`) when the live session registry in `~/.claude/sessions/` has one
 
 ## Requirements
 

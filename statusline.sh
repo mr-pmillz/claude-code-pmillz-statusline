@@ -3,7 +3,7 @@
 #
 #   Line 1: cwd · git branch · model · effort/fast-mode badge · context-usage bar
 #   Line 2: rules · hooks · rate-limit reset countdowns (5h/7d) + usage % · lines changed
-#   Line 3: token input↑ / output↓ · session id
+#   Line 3: token input↑ / output↓ · session id + session name
 #
 # Warm path: ~20-30ms (bash + cache read + printf)
 # Cold path: ~50ms  (jq for settings.json + git + glob counts, cached 30s)
@@ -180,7 +180,22 @@ if [ "$lines_add" -gt 0 ] || [ "$lines_rem" -gt 0 ]; then
 fi
 
 L3="${dim}󰊖${rst} ${white}${ti}${rst}${dim}↑${rst} ${white}${to_f}${rst}${dim}↓${rst}"
-[ -n "$session_id" ] && L3+="${div}${dim}󱂬${rst} ${cyan}${session_id}${rst}"
+if [ -n "$session_id" ]; then
+    L3+="${div}${dim}󱂬${rst} ${cyan}${session_id}${rst}"
+    # Session name (e.g. "casm-4d") lives in the live session registry, keyed by
+    # pid. Looked up per render, not cached: the slow-data cache is shared by
+    # every session, and names change on /rename.
+    session_name=""
+    for sf in "$HOME"/.claude/sessions/*.json; do
+        [ -f "$sf" ] || continue
+        sj=$(<"$sf")
+        if [[ $sj == *"\"sessionId\":\"$session_id\""* ]] && [[ $sj =~ \"name\":\"([^\"]*)\" ]]; then
+            session_name="${BASH_REMATCH[1]}"
+            break
+        fi
+    done
+    [ -n "$session_name" ] && L3+=" ${magenta}${session_name}${rst}"
+fi
 
 # Use printf '%b' for each line to expand escape sequences safely.
 printf '%b\n' "$L1"
